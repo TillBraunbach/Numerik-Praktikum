@@ -73,9 +73,8 @@ void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die 
 //Quicksort aus dem Praktikum im 2.Semester. Aufgabe 20
 void quickSort(vector<string>& arr, int low, int high){ // & nach dem vector damit auch der "echte" Vector sortiert wird und keine kopie
         int i, j;
-        double pivot;
         if (low < high) {
-            pivot = stod(arr[low]);
+            double pivot = stod(arr[low]);
             i = low;
             j = high;
             while( i <= j){
