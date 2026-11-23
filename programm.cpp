@@ -59,16 +59,18 @@ void leseConfig(string dateiName){
         }
     }
 }
-void configAusgabe(){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
-    cout << "Pfad: " << Pfad << endl;
-    cout << "Entwicklerversion: " << Entwicklerversion << endl;
-    cout << "Pr: " << Pr << endl;
-    cout << "A: " << A << endl;
-    cout << "B: " << B << endl;
-    cout << "C: " << C << endl;
+void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
+    if (EV){
+        cout << "Pfad: " << Pfad << endl;
+        cout << "Entwicklerversion: " << Entwicklerversion << endl;
+        cout << "Pr: " << Pr << endl;
+        cout << "A: " << A << endl;
+        cout << "B: " << B << endl;
+        cout << "C: " << C << endl;
+    }
 }
 
-//Quicksort aus dem Tutorium im 2.Semester. Aufgabe 20
+//Quicksort aus dem Praktikum im 2.Semester. Aufgabe 20
 void quickSort(vector<string>& arr, int low, int high){ // & nach dem vector damit auch der "echte" Vector sortiert wird und keine kopie
         int i, j;
         double pivot;
@@ -114,7 +116,7 @@ void leseZeitordner(string ordnerPfad){
 }
 int main() {
     leseConfig(configDatei);
-    configAusgabe();
+    configAusgabe(Entwicklerversion);
     leseZeitordner(Pfad);
     return 0; 
 }
