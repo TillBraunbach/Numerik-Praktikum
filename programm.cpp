@@ -3,6 +3,7 @@
 #include <string>
 #include <filesystem> // um den ordner zu durchsuchen etc
 #include <vector>
+#include <cmath> // für PI
 
 using namespace std;
 
@@ -113,6 +114,50 @@ void leseZeitordner(string ordnerPfad){
         }
     }
 }
+
+//Gleichung 1
+double Qd(double hd, double dd, double Tc, double Td){
+    return (hd*dd*dd*M_PI*(Tc-Td));
+}
+
+//Gleichung 3
+double Nud(double Red){
+    return (2+0.6*pow(Red,0.5)*pow(Pr,1.0/3.0));
+}
+
+//Gleichung 2
+double hd(double Nud, double dd, double lampdac){
+    return ((Nud*lampdac)/dd);
+}
+
+//Gleichung 4
+double lampdac(double A,double B, double C, double Tc){
+    return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
+}
+
+//Gleichung 5
+double qcconv(double VcGas, double *Qd,int AnzahlTropfen){
+    double qcconv=0.0;
+    for(int i=0;i<AnzahlTropfen;i++){ // für die Summe von den Qds einer Zelle
+        qcconv+=(1.0/VcGas)*(-1.0)*(Qd[i]);
+    }
+    return qcconv;
+}
+
+//Gleichung 6
+double VcGas(double Vc, double *dd, int AnzahlTropfen){
+    double VcGas=Vc;
+    for (int i = 0; i<AnzahlTropfen;i++){ //für die Summe von dem Volumen der Tropfen einer Zelle
+        VcGas-=(M_PI/6.0)*pow(dd[i],3);
+    }
+    return VcGas;
+}
+
+//Gleichung 7
+double qcsteam(double qcconv, double qT){
+    return (qcconv-qT);
+}
+
 int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
