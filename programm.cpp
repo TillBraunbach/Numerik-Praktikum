@@ -4,6 +4,8 @@
 #include <filesystem> // um den ordner zu durchsuchen etc
 #include <vector>
 #include <cmath> // für PI
+#include <algorithm>
+#include <cctype>
 
 using namespace std;
 
@@ -113,6 +115,38 @@ void leseZeitordner(string ordnerPfad){
         cout << ordnerliste[i] << endl; // gibt jeden eintrag im terminal aus 
         }
     }
+}
+
+int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funktion um Anzahl Tropfen einzulesen, int wird zurückgegeben
+
+    // Pfad zusammenbauen: <Pfad>/<Zeitordner>/lagrangian/reactingCloud1/T
+    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "T";
+
+    ifstream f(datei); //Datei zum Lesen wird geöffnet
+    if (!f) {
+        cerr << "Fehler: " << datei << " konnte nicht geoeffnet werden." << endl; //wenn Öffnen fehlgeschlagen, dann Fehlermedlung
+        exit(1);
+    }
+
+    string zeile; //Variable um aktuell gelesene zeile zwischenzuspeichern
+    
+    while (getline(f, zeile)) { //Loop über alle Zeilen der Datei
+        // Leerzeichen, Tabs und \r (Windows-Zeilenende) am Ende entfernen
+        while (!zeile.empty() && isspace((unsigned char)zeile.back())) {
+            zeile.pop_back();
+        }
+        // Erste Zeile, die ausschließlich aus Ziffern besteht, ist die Anzahl
+        if (!zeile.empty() && all_of(zeile.begin(), zeile.end(), ::isdigit)) {
+            int anzahl = stoi(zeile); //string to integer
+            if (Entwicklerversion) {
+                cout << "Zeitordner " << zeitordner << ": " << anzahl << " Tropfen" << endl;
+            } //Kontrollausgabe, wenn Entwicklerversion= true
+            return anzahl; //Anzahl wird zurückgegeben und Funktion beendet
+        }
+    }
+
+    cerr << "Fehler: keine Anzahl in " << datei << " gefunden." << endl; // wenn ganze Datei durchlaufen, ohne Anzahl zu finden Programmabbruch
+    exit(1);
 }
 
 //Gleichung 1
