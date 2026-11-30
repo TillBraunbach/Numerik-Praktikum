@@ -196,5 +196,6 @@ int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
     leseZeitordner(Pfad);
+    cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
     return 0; 
 }
