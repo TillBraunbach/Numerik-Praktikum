@@ -198,5 +198,11 @@ int main() {
     configAusgabe(Entwicklerversion);
     vector <string> zeiten= lesezeitordner(Pfad);
     cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
+    
+    for (const string& t : zeiten) {
+        int nTropfen = leseAnzahlTropfen(Pfad, t);
+        vector<Tropfen> tropfen(nTropfen);   // Vektor in Länge der Anzahl Tropfen wird erstellt 
+        //  Werte einlesen und eintragen
+    }
     return 0; 
 }
