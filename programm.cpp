@@ -100,7 +100,7 @@ void quickSort(vector<string>& arr, int low, int high){ // & nach dem vector dam
         }
 }
 
-void leseZeitordner(string ordnerPfad){
+vector<string> leseZeitordner(string ordnerPfad){
     vector<string> ordnerliste; // vector mit dem namen ordnerliste und dem datentype string 
     for (filesystem::directory_entry eintrag : filesystem::directory_iterator(ordnerPfad)){ //Nimmt jeden eintrag aus dem ordner einer nach dem anderen und nennt ihn eintrag
         string name = eintrag.path().filename().string(); //.path() nimmt den Pfad des Eintrags, .filename() nimmt nur den Name am Ende des Pfads, .string() wandelt den Namen in ein string um 
@@ -115,6 +115,7 @@ void leseZeitordner(string ordnerPfad){
         cout << ordnerliste[i] << endl; // gibt jeden eintrag im terminal aus 
         }
     }
+ return ordnerliste;
 }
 
 int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funktion um Anzahl Tropfen einzulesen, int wird zurückgegeben
@@ -195,7 +196,7 @@ double qcsteam(double qcconv, double qT){
 int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
-    leseZeitordner(Pfad);
+    vector <string> zeiten= lesezeitordner(Pfad);
     cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
     return 0; 
 }
