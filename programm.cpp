@@ -86,15 +86,17 @@ void leseConfig(string dateiName){
 double leseWertinZeile(string& path, int index){
     string inhalt;
     ifstream datei(path);
-    while (getline(datei, inhalt)) { // Header überspringen bis zur Zeile "("
-        if (inhalt == "(") break;
-    }
-    for (int i = 0; i <= index; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt
-        getline(datei, inhalt);
+
+    if (!datei) {
+        cerr << "Datei nicht lesbar: " << path << endl;
+        return 0;
     }
 
+    for (int i = 0; i <= index + 22; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt, +22 um den Header zu überspringen
+        getline(datei, inhalt);
+    }
     return stod(inhalt);
-}
+} 
 
 void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
     if (EV){
