@@ -229,19 +229,19 @@ double lampdac(double A,double B, double C, double Tc){
 }
 
 //Gleichung 5
-double qcconv(double VcGas, double *Qd,int AnzahlTropfen){
+double qcconv(double VcGas, double *Q,int nTropfen){
     double qcconv=0.0;
-    for(int i=0;i<AnzahlTropfen;i++){ // für die Summe von den Qds einer Zelle
-        qcconv+=(1.0/VcGas)*(-1.0)*(Qd[i]);
+    for(int i=0;i<nTropfen;i++){ // für die Summe von den Qds einer Zelle
+        qcconv+=(1.0/VcGas)*(-1.0)*(Q[i]);
     }
     return qcconv;
 }
 
 //Gleichung 6
-double VcGas(double Vc, double *dd, int AnzahlTropfen){
+double VcGas(double Vc, double *d, int nTropfen){
     double VcGas=Vc;
-    for (int i = 0; i<AnzahlTropfen;i++){ //für die Summe von dem Volumen der Tropfen einer Zelle
-        VcGas-=(M_PI/6.0)*pow(dd[i],3);
+    for (int i = 0; i<nTropfen;i++){ //für die Summe von dem Volumen der Tropfen einer Zelle
+        VcGas-=(M_PI/6.0)*pow(d[i],3);
     }
     return VcGas;
 }
