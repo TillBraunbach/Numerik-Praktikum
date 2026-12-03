@@ -3,7 +3,7 @@
 Pfad = ./Zylinder_Spray
 
 // Entwicklerversion entwerder True oder False
-Entwicklerversion = True
+Entwicklerversion = False
 
 // Prandtl-Zahl für Luft konst.
 Pr = 0.71

@@ -88,7 +88,6 @@ void leseConfig(string dateiName){
     }
 }
 
-
 void erstelleZellIDVector(vector<int>& zielort, const string& basisPfad, const string& zeitordner){
     filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
     ifstream f(datei); //Datei zum Lesen wird geöffnet
@@ -115,14 +114,13 @@ void erstelleTropfenVector(vector<double>& zielort, const string& basisPfad, con
     }
 }
 
-
 void erstelleZellenVector(vector<double>& zielort, const string& basisPfad, const string& zeitordner, const string& zielPfad){
     filesystem::path datei = filesystem::path(basisPfad) / zeitordner / zielPfad;
     ifstream f(datei); //Datei zum Lesen wird geöffnet
     string inhalt;
     int index = 0;
     while(getline(f, inhalt)){
-        if (20 < index && index < 120021){
+        if (22 < index && index < 120023){
             zielort.push_back(stod(inhalt));
         }
         index += 1;
@@ -216,29 +214,29 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     cerr << "Fehler: keine Anzahl in " << datei << " gefunden." << endl; // wenn ganze Datei durchlaufen, ohne Anzahl zu finden Programmabbruch
     exit(1);
 }
-
-//Gleichung 1
-double Qd(double hd, double dd, double Tc, double Td){
+//Gleichungen 
+    //Gleichung 1
+    double Qd(double hd, double dd, double Tc, double Td){
     return (hd*dd*dd*M_PI*(Tc-Td));
 }
 
-//Gleichung 3
-double Nud(double Red){
+    //Gleichung 3
+    double Nud(double Red){
     return (2+0.6*pow(Red,0.5)*pow(Pr,1.0/3.0));
 }
 
-//Gleichung 2
-double hd(double Nud, double dd, double lampdac){
+    //Gleichung 2
+    double hd(double Nud, double dd, double lampdac){
     return ((Nud*lampdac)/dd);
 }
 
-//Gleichung 4
-double lampdac(double A,double B, double C, double Tc){
+    //Gleichung 4
+    double lampdac(double A,double B, double C, double Tc){
     return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
 }
 
-//Gleichung 5
-double qcconv(double VcGas, double *Q,int nTropfen){
+    //Gleichung 5
+    double qcconv(double VcGas, double *Q,int nTropfen){
     double qcconv=0.0;
     for(int i=0;i<nTropfen;i++){ // für die Summe von den Qds einer Zelle
         qcconv+=(1.0/VcGas)*(-1.0)*(Q[i]);
@@ -246,8 +244,8 @@ double qcconv(double VcGas, double *Q,int nTropfen){
     return qcconv;
 }
 
-//Gleichung 6
-double VcGas(double Vc, double *d, int nTropfen){
+    //Gleichung 6
+    double VcGas(double Vc, double *d, int nTropfen){
     double VcGas=Vc;
     for (int i = 0; i<nTropfen;i++){ //für die Summe von dem Volumen der Tropfen einer Zelle
         VcGas-=(M_PI/6.0)*pow(d[i],3);
@@ -255,8 +253,8 @@ double VcGas(double Vc, double *d, int nTropfen){
     return VcGas;
 }
 
-//Gleichung 7
-double qcsteam(double qcconv, double qT){
+    //Gleichung 7
+    double qcsteam(double qcconv, double qT){
     return (qcconv-qT);
 }
 
@@ -309,29 +307,42 @@ void schreibeDatenTropfen(const string& basisPfad, const string& zeitordner,
 int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
+
     vector <string> zeiten= leseZeitordner(Pfad);
-    vector <int> ZellID;
-    cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
+    vector <int> ZellID; // Vector ZellID
+    vector <double> tt; // Vector Temperatur Tropfen
+    vector <double> td; // Vector Durchmesser Tropfen
+    vector <double> tre; // Vector Reynoldszahl Tropfen
+    vector <double> tz; // Vector Temperatur Zelle 
+
     int nTropfen = leseAnzahlTropfen(Pfad, zeiten[0]);
-    vector<Tropfen> tropfen;
-    vector<double> tt;
+
+    vector<Tropfen> tropfen; // Vector Tropfen
+    
     erstelleZellIDVector(ZellID, Pfad, zeiten[0]);
-    erstelleTropfenVector(tt,Pfad, zeiten[0], PFAD_T, nTropfen);
-    cout << tt.size() << endl;
-    /*
-    for(int i; i <= nTropfen; i++){
+    erstelleTropfenVector(tt, Pfad, zeiten[0], PFAD_T, nTropfen);
+    erstelleTropfenVector(td, Pfad, zeiten[0], PFAD_D, nTropfen);
+    erstelleTropfenVector(tre, Pfad, zeiten[0], PFAD_Re, nTropfen);
+    erstelleZellenVector(tz, Pfad, zeiten[0], PFAD_T);
+    
+    cout << "Tropfen ID"<< " | " << "Zell ID"<< " | " << "Nu"<< " | " << "Lamda"<< " | " << "h"<< " | " << "Q" << endl;
+    for(int i = 0; i < 30 && nTropfen; i++){
         Tropfen tr(i, ZellID[i]);
-        cout << tr.tropfenID << endl;
+        tr.tropfenRechnungen(td[i], tre[i], tt[i], tz[ZellID[i]]);
+        cout << tr.tropfenID<< " | " << tr.hostID<< " | " << tr.Nu<< " | " << tr.Zelle<< " | " << tr.h<< " | " <<  tr.Q << endl;
         tropfen.push_back(tr);
     }
-    
+
+    //schreibeDatenTropfen(Pfad, zeiten[0], Tropfen);
+
+    /*
     for (const string& t : zeiten) {
         int nTropfen = leseAnzahlTropfen(Pfad, t); // Pfad ist der Pfad aus der Config, t ist der aktuelle Zeitordner
         vector<Tropfen> tropfen(nTropfen);   // Vektor in Länge der Anzahl Tropfen wird erstellt 
         //  Werte einlesen und eintragen
     }
     */
-    schreibeDatenTropfen(Pfad, zeiten[0], Tropfen);
+
     return 0; 
 }
 
