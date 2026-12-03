@@ -102,6 +102,14 @@ double leseWertinZeile(string& path, int index){
     }
     return stod(inhalt);
 } 
+void erstelleDateiVector(vector<string>& zielort, const string& basisPfad, const string& zeitordner){
+    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
+    ifstream f(datei); //Datei zum Lesen wird geöffnet
+    string inhalt;
+    while(getline(f, inhalt)){
+        zielort.push_back(inhalt);
+    }
+}
 
 int leseZellId(const string& basisPfad, const string& zeitordner, int index){
     filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
