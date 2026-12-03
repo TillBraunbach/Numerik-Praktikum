@@ -19,9 +19,9 @@ const string PFAD_T  = "T";
 const string PFAD_V  = "V";
 const string PFAD_TD = "lagrangian/reactingCloud1/T";
 const string PFAD_D  = "lagrangian/reactingCloud1/d";
+const string PFAD_ID = "lagrangian/reactingCloud1/positions";
 
 class Tropfen {
-
     public:
         int hostID, tropfenID;
         double Q, Nu, h, Zelle;
@@ -94,7 +94,7 @@ double leseWertinZeile(string& path, int index){
 
     if (!datei) {
         cerr << "Datei nicht lesbar: " << path << endl;
-        return 0;
+        exit(1);
     }
 
     for (int i = 0; i <= index + 22; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt, +22 um den Header zu überspringen
@@ -102,6 +102,23 @@ double leseWertinZeile(string& path, int index){
     }
     return stod(inhalt);
 } 
+
+int leseZellId(const string& basisPfad, const string& zeitordner, int index){
+    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
+    ifstream f(datei); //Datei zum Lesen wird geöffnet
+    string inhalt;
+    /*
+    if (!f) {
+        cerr << "Datei nicht lesbar: " << path << endl;
+        exit(1);
+    }
+    */
+    for (int i = 0; i <= index + 22; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt, +22 um den Header zu überspringen
+        getline(f, inhalt);
+    }
+    int pos = inhalt.find(")");
+    return stoi(inhalt.substr(pos + 1));
+}
 
 void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
     if (EV){
@@ -191,6 +208,26 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     exit(1);
 }
 
+//Gleichung 1
+double Qd(double hd, double dd, double Tc, double Td){
+    return (hd*dd*dd*M_PI*(Tc-Td));
+}
+
+//Gleichung 3
+double Nud(double Red){
+    return (2+0.6*pow(Red,0.5)*pow(Pr,1.0/3.0));
+}
+
+//Gleichung 2
+double hd(double Nud, double dd, double lampdac){
+    return ((Nud*lampdac)/dd);
+}
+
+//Gleichung 4
+double lampdac(double A,double B, double C, double Tc){
+    return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
+}
+
 //Gleichung 5
 double qcconv(double VcGas, double *Qd,int AnzahlTropfen){
     double qcconv=0.0;
@@ -211,7 +248,7 @@ double VcGas(double Vc, double *dd, int AnzahlTropfen){
 
 //Gleichung 7
 double qcsteam(double qcconv, double qT){
-    return (qT-qcconv);
+    return (qcconv-qT);
 }
 
 int main() {
@@ -219,12 +256,18 @@ int main() {
     configAusgabe(Entwicklerversion);
     vector <string> zeiten= leseZeitordner(Pfad);
     cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
-    
+    int nTropfen = leseAnzahlTropfen(Pfad, zeiten[0]);
+    for(int i = 0; i < nTropfen; i++){
+        int zellID = leseZellId(Pfad, zeiten[0], i);
+        Tropfen Tropfen (i, zellID);
+    }
+    /*
     for (const string& t : zeiten) {
         int nTropfen = leseAnzahlTropfen(Pfad, t); // Pfad ist der Pfad aus der Config, t ist der aktuelle Zeitordner
         vector<Tropfen> tropfen(nTropfen);   // Vektor in Länge der Anzahl Tropfen wird erstellt 
         //  Werte einlesen und eintragen
     }
+    */
     return 0; 
 }
 
