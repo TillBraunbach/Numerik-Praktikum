@@ -33,7 +33,7 @@ class Tropfen {
 
     void tropfenRechnungen(double d, double Re, double T, double Tc){
         Nu = 2 + 0.6 * pow(Re, 1.0/2) * pow(Pr, 1.0/3); //berechnen der Nußelt Zahl
-        Zelle = (A * pow(Tc -273.15, 2) + B * (Tc - 273.15) + C) * 0.01; //Zelle ist die Wärmeleitfahigkeit lambda der jeweiligen Zelle
+        Zelle = (A * pow(Tc -273.15, 2) + B * (Tc - 273.15) + C) * 0.001; //Zelle ist die Wärmeleitfahigkeit lambda der jeweiligen Zelle
         h = (Nu * Zelle)/d; // berechnen des Wärmeübergangskoeffizient
         Q = h * M_PI * pow(d, 2) * (Tc - T); //berechnen der Wärmeübertragungsrate
     }
