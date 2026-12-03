@@ -1,8 +1,8 @@
-#include <iostream>
+#include <iostream> // interagieren im terminal
 #include <fstream> // zum einlesen der config
-#include <string>
+#include <string> // string als datentyp
 #include <filesystem> // um den ordner zu durchsuchen etc
-#include <vector>
+#include <vector> // vector als datentype
 #include <cmath> // für PI
 #include <algorithm>
 #include <cctype>
@@ -24,7 +24,7 @@ const string PFAD_Re = "Re";
 class Tropfen {
     public:
         int hostID, tropfenID;
-        double Q, Nu, h, Zelle;
+        double Q, Nu, h, Zelle, d;
 
         Tropfen(int tID, int hID){
             tropfenID =tID;
@@ -314,6 +314,7 @@ int main() {
     vector <double> td; // Vector Durchmesser Tropfen
     vector <double> tre; // Vector Reynoldszahl Tropfen
     vector <double> tz; // Vector Temperatur Zelle 
+    vector <double> vz; // Vector Zelle Volumen
 
     int nTropfen = leseAnzahlTropfen(Pfad, zeiten[0]);
 
@@ -324,14 +325,34 @@ int main() {
     erstelleTropfenVector(td, Pfad, zeiten[0], PFAD_D, nTropfen);
     erstelleTropfenVector(tre, Pfad, zeiten[0], PFAD_Re, nTropfen);
     erstelleZellenVector(tz, Pfad, zeiten[0], PFAD_T);
+    erstelleZellenVector(vz, Pfad, zeiten[0], PFAD_V);
     
-    cout << "Tropfen ID"<< " | " << "Zell ID"<< " | " << "Nu"<< " | " << "Lamda"<< " | " << "h"<< " | " << "Q" << endl;
-    for(int i = 0; i < 30 && nTropfen; i++){
+    //cout << "Tropfen ID"<< " | " << "Zell ID"<< " | " << "Nu"<< " | " << "Lamda"<< " | " << "h"<< " | " << "Q" << endl;
+    for(int i = 0; i < nTropfen; i++){
         Tropfen tr(i, ZellID[i]);
         tr.tropfenRechnungen(td[i], tre[i], tt[i], tz[ZellID[i]]);
-        cout << tr.tropfenID<< " | " << tr.hostID<< " | " << tr.Nu<< " | " << tr.Zelle<< " | " << tr.h<< " | " <<  tr.Q << endl;
+        //cout << tr.tropfenID<< " | " << tr.hostID<< " | " << tr.Nu<< " | " << tr.Zelle<< " | " << tr.h<< " | " <<  tr.Q << endl;
         tropfen.push_back(tr);
     }
+    cout << tropfen[0].Q << endl;
+
+    vector<double> vt(vz.size());          
+    for (int i = 0; i < nTropfen; i++){
+        vt[ZellID[i]] += M_PI * pow(td[i], 3) / 6.0;
+    }
+
+    vector<double> vgas(vz.size());         
+    for (int i = 0; i < nTropfen; i++){
+        vgas[i] = vz[i] - vt[i];
+    }
+
+    vector<double> vratio(vz.size());         
+    for (int i = 0; i < nTropfen; i++){
+        vratio[i] = vt[i] / vgas[i];
+    }
+    
+    double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
+    cout << maxvratio << endl;
 
     //schreibeDatenTropfen(Pfad, zeiten[0], Tropfen);
 
