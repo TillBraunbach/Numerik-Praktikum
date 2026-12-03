@@ -82,6 +82,20 @@ void leseConfig(string dateiName){
         }
     }
 }
+
+double leseWertinZeile(string& path, int index){
+    string inhalt;
+    ifstream datei(path);
+    while (getline(datei, inhalt)) { // Header überspringen bis zur Zeile "("
+        if (inhalt == "(") break;
+    }
+    for (int i = 0; i <= index; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt
+        getline(datei, inhalt);
+    }
+
+    return stod(inhalt);
+}
+
 void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
     if (EV){
         cout << "Pfad: " << Pfad << endl;
