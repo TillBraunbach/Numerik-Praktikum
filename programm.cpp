@@ -14,6 +14,11 @@ bool Entwicklerversion;
 double Pr, A, B, C;
 string Pfad;
 string configDatei = "Config.txt";
+//Pfade
+const string PFAD_T  = "T";
+const string PFAD_V  = "V";
+const string PFAD_TD = "lagrangian/reactingCloud1/T";
+const string PFAD_D  = "lagrangian/reactingCloud1/d";
 
 class Tropfen {
 
