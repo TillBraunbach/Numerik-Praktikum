@@ -6,6 +6,7 @@
 #include <cmath> // für PI
 #include <algorithm>
 #include <cctype>
+#include <iomanip>
 
 using namespace std;
 
@@ -259,6 +260,52 @@ double qcsteam(double qcconv, double qT){
     return (qcconv-qT);
 }
 
+// Hilfsfunktion: schreibt ein Feld mit dem Header der Vorlage (T-Datei)
+void schreibeFeld(const filesystem::path& ordner, const string& name,
+                  const vector<double>& werte)
+{
+    ifstream in(ordner / "T");                 // Vorlage: Tropfen-T
+    if (!in) { cerr << "Vorlage nicht lesbar: " << ordner / "T" << endl; exit(1); }
+
+    ofstream out(ordner / name);               // Zieldatei, z.B. .../Nu
+    if (!out) { cerr << "Datei nicht schreibbar: " << ordner / name << endl; exit(1); }
+
+    string zeile;
+    while (getline(in, zeile)) {
+        while (!zeile.empty() && isspace((unsigned char)zeile.back())) zeile.pop_back();
+
+        if (zeile.find("object") != string::npos) {      // Name im Header ersetzen
+            out << "    object      " << name << ";\n";
+            continue;
+        }
+        if (!zeile.empty() && all_of(zeile.begin(), zeile.end(), ::isdigit)) {
+            break;                                       // Anzahlzeile: Header ist zu Ende
+        }
+        out << zeile << "\n";
+    }
+
+    out << werte.size() << "\n(\n" << setprecision(10);
+    for (double w : werte) out << w << "\n";
+    out << ")\n\n\n// ************************************************************************* //\n";
+
+    if (Entwicklerversion) cout << "Geschrieben: " << ordner / name << " (" << werte.size() << " Werte)\n";
+}
+
+void schreibeDatenTropfen(const string& basisPfad, const string& zeitordner,
+                          const vector<Tropfen>& tropfen)
+{
+    filesystem::path ordner = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1";
+
+    vector<double> NuVec, QVec;
+    for (const Tropfen& t : tropfen) {      // Werte aus den Objekten einsammeln
+        NuVec.push_back(t.Nu);
+        QVec.push_back(t.Q);
+    }
+
+    schreibeFeld(ordner, "Nu", NuVec);
+    schreibeFeld(ordner, "Q",  QVec);
+}
+
 int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
@@ -276,6 +323,7 @@ int main() {
         //  Werte einlesen und eintragen
     }
     */
+    schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
     return 0; 
 }
 
