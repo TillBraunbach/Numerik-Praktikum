@@ -323,7 +323,7 @@ int main() {
         //  Werte einlesen und eintragen
     }
     */
-    schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
+    schreibeDatenTropfen(Pfad, zeiten[0], Tropfen);
     return 0; 
 }
 
