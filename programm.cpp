@@ -191,26 +191,6 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     exit(1);
 }
 
-//Gleichung 1
-double Qd(double hd, double dd, double Tc, double Td){
-    return (hd*dd*dd*M_PI*(Tc-Td));
-}
-
-//Gleichung 3
-double Nud(double Red){
-    return (2+0.6*pow(Red,0.5)*pow(Pr,1.0/3.0));
-}
-
-//Gleichung 2
-double hd(double Nud, double dd, double lampdac){
-    return ((Nud*lampdac)/dd);
-}
-
-//Gleichung 4
-double lampdac(double A,double B, double C, double Tc){
-    return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
-}
-
 //Gleichung 5
 double qcconv(double VcGas, double *Qd,int AnzahlTropfen){
     double qcconv=0.0;
