@@ -211,13 +211,13 @@ double VcGas(double Vc, double *dd, int AnzahlTropfen){
 
 //Gleichung 7
 double qcsteam(double qcconv, double qT){
-    return (qcconv-qT);
+    return (qT-qcconv);
 }
 
 int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
-    vector <string> zeiten= lesezeitordner(Pfad);
+    vector <string> zeiten= leseZeitordner(Pfad);
     cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
     
     for (const string& t : zeiten) {
