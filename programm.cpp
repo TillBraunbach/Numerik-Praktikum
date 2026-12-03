@@ -17,9 +17,8 @@ string configDatei = "Config.txt";
 //Pfade
 const string PFAD_T  = "T";
 const string PFAD_V  = "V";
-const string PFAD_TD = "lagrangian/reactingCloud1/T";
-const string PFAD_D  = "lagrangian/reactingCloud1/d";
-const string PFAD_ID = "lagrangian/reactingCloud1/positions";
+const string PFAD_D  = "d";
+const string PFAD_Re = "Re";
 
 class Tropfen {
     public:
@@ -88,44 +87,45 @@ void leseConfig(string dateiName){
     }
 }
 
-double leseWertinZeile(string& path, int index){
-    string inhalt;
-    ifstream datei(path);
 
-    if (!datei) {
-        cerr << "Datei nicht lesbar: " << path << endl;
-        exit(1);
-    }
-
-    for (int i = 0; i <= index + 22; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt, +22 um den Header zu überspringen
-        getline(datei, inhalt);
-    }
-    return stod(inhalt);
-} 
-void erstelleDateiVector(vector<string>& zielort, const string& basisPfad, const string& zeitordner){
+void erstelleZellIDVector(vector<int>& zielort, const string& basisPfad, const string& zeitordner){
     filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
     ifstream f(datei); //Datei zum Lesen wird geöffnet
     string inhalt;
     while(getline(f, inhalt)){
-        zielort.push_back(inhalt);
+        int pos = inhalt.find(")");
+        if (pos == string::npos || pos == 0){
+            continue;
+        }
+        zielort.push_back(stoi(inhalt.substr(pos + 1)));
     }
 }
 
-int leseZellId(const string& basisPfad, const string& zeitordner, int index){
-    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / "positions";
+void erstelleTropfenVector(vector<double>& zielort, const string& basisPfad, const string& zeitordner, const string& zielPfad, int Anzahl){
+    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1" / zielPfad;
     ifstream f(datei); //Datei zum Lesen wird geöffnet
     string inhalt;
-    /*
-    if (!f) {
-        cerr << "Datei nicht lesbar: " << path << endl;
-        exit(1);
+    int index = 0;
+    while(getline(f, inhalt)){
+        if (20 < index && index < (Anzahl + 21)){
+            zielort.push_back(stod(inhalt));
+        }
+        index += 1;
     }
-    */
-    for (int i = 0; i <= index + 22; i++) { // index+1 Zeilen lesen, die letzte steht danach in inhalt, +22 um den Header zu überspringen
-        getline(f, inhalt);
+}
+
+
+void erstelleZellenVector(vector<double>& zielort, const string& basisPfad, const string& zeitordner, const string& zielPfad){
+    filesystem::path datei = filesystem::path(basisPfad) / zeitordner / zielPfad;
+    ifstream f(datei); //Datei zum Lesen wird geöffnet
+    string inhalt;
+    int index = 0;
+    while(getline(f, inhalt)){
+        if (20 < index && index < 120021){
+            zielort.push_back(stod(inhalt));
+        }
+        index += 1;
     }
-    int pos = inhalt.find(")");
-    return stoi(inhalt.substr(pos + 1));
 }
 
 void configAusgabe(bool EV){ //Funktion die die globelen Variabelen ausgibt die in der Config gespeichert waren zum testen
@@ -263,13 +263,21 @@ int main() {
     leseConfig(configDatei);
     configAusgabe(Entwicklerversion);
     vector <string> zeiten= leseZeitordner(Pfad);
+    vector <int> ZellID;
     cout << leseAnzahlTropfen(Pfad, zeiten[0]) << endl;
     int nTropfen = leseAnzahlTropfen(Pfad, zeiten[0]);
-    for(int i = 0; i < nTropfen; i++){
-        int zellID = leseZellId(Pfad, zeiten[0], i);
-        Tropfen Tropfen (i, zellID);
-    }
+    vector<Tropfen> tropfen;
+    vector<double> tt;
+    erstelleZellIDVector(ZellID, Pfad, zeiten[0]);
+    erstelleTropfenVector(tt,Pfad, zeiten[0], PFAD_T, nTropfen);
+    cout << tt.size() << endl;
     /*
+    for(int i; i <= nTropfen; i++){
+        Tropfen tr(i, ZellID[i]);
+        cout << tr.tropfenID << endl;
+        tropfen.push_back(tr);
+    }
+    
     for (const string& t : zeiten) {
         int nTropfen = leseAnzahlTropfen(Pfad, t); // Pfad ist der Pfad aus der Config, t ist der aktuelle Zeitordner
         vector<Tropfen> tropfen(nTropfen);   // Vektor in Länge der Anzahl Tropfen wird erstellt 
