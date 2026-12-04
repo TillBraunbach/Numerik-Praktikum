@@ -334,7 +334,9 @@ int main() {
         //cout << tr.tropfenID<< " | " << tr.hostID<< " | " << tr.Nu<< " | " << tr.Zelle<< " | " << tr.h<< " | " <<  tr.Q << endl;
         tropfen.push_back(tr);
     }
-    cout << tropfen[0].Q << endl;
+
+    if (Entwicklerversion){
+    cout<<"Qvon Tropfen 0 [W]: << tropfen[0].Q << endl;}
 
     vector<double> vt(vz.size());          
     for (int i = 0; i < nTropfen; i++){
@@ -347,9 +349,18 @@ int main() {
         vgas[c]= vz[c]- vt[c];
         vratio[c] = vt[c] / vgas[c];
     }
+
+    auto it =max_element (vratio.begin(), vratio.end()); // Iterator auf das größte Element im Vektor
+    double maxvratio= *it; //liefert Wert von Zeile zuvor    
+    int maxZellID= distance (vratio.begin(),it) ;// Anzahl Elemente zwischen Beginn des Vektors und maximalen Wert
+    if (Entwicklerversion){
+        cout <<"Maximales Wasser-Luft-Verhältnis beträgt: <<maxvratio<<"in Zelle"<<maxZellID<<endl;
+    }    
+
+        
     
-    double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
-    cout << maxvratio << endl;
+    /*double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
+    cout << maxvratio << endl;*/
 
     schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
 
