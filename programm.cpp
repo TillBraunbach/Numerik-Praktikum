@@ -354,7 +354,7 @@ int main() {
     double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
     cout << maxvratio << endl;
 
-    //schreibeDatenTropfen(Pfad, zeiten[0], Tropfen);
+    schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
 
     /*
     for (const string& t : zeiten) {
