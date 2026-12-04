@@ -342,13 +342,10 @@ int main() {
     }
 
     vector<double> vgas(vz.size());         
-    for (int i = 0; i < nTropfen; i++){
-        vgas[i] = vz[i] - vt[i];
-    }
-
     vector<double> vratio(vz.size());         
-    for (int i = 0; i < nTropfen; i++){
-        vratio[i] = vt[i] / vgas[i];
+    for (size_t c=0; c < vz.size(); c++){
+        vgas[c]= vz[c]- vt[c];
+        vratio[c] = vt[c] / vgas[c];
     }
     
     double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
