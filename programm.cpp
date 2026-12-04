@@ -214,7 +214,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     cerr << "Fehler: keine Anzahl in " << datei << " gefunden." << endl; // wenn ganze Datei durchlaufen, ohne Anzahl zu finden Programmabbruch
     exit(1);
 }
-//Gleichungen 
+ /*//Gleichungen 
     //Gleichung 1
     double Qd(double hd, double dd, double Tc, double Td){
     return (hd*dd*dd*M_PI*(Tc-Td));
@@ -233,7 +233,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     //Gleichung 4
     double lampdac(double A,double B, double C, double Tc){
     return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
-}
+}   */
 
     //Gleichung 5
     double qcconv(double VcGas, double *Q,int nTropfen){
@@ -255,7 +255,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
 
     //Gleichung 7
     double qcsteam(double qcconv, double qT){
-    return (qcconv-qT);
+    return (qT-qcconv);
 }
 
 // Hilfsfunktion: schreibt ein Feld mit dem Header der Vorlage (T-Datei)
