@@ -336,7 +336,7 @@ int main() {
     }
 
     if (Entwicklerversion){
-    cout<<"Qvon Tropfen 0 [W]: << tropfen[0].Q << endl;}
+    cout<<"Qvon Tropfen 0 [W]:" << tropfen[0].Q << endl;}
 
     vector<double> vt(vz.size());          
     for (int i = 0; i < nTropfen; i++){
@@ -354,7 +354,7 @@ int main() {
     double maxvratio= *it; //liefert Wert von Zeile zuvor    
     int maxZellID= distance (vratio.begin(),it) ;// Anzahl Elemente zwischen Beginn des Vektors und maximalen Wert
     if (Entwicklerversion){
-        cout <<"Maximales Wasser-Luft-Verhältnis beträgt: <<maxvratio<<"in Zelle"<<maxZellID<<endl;
+        cout <<"Maximales Wasser-Luft-Verhältnis beträgt: "<<maxvratio<<"in Zelle"<<maxZellID<<endl;
     }    
 
         
