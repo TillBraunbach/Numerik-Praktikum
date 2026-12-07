@@ -47,7 +47,7 @@ void leseConfig(string dateiName){
     // Prüfe ob die Config geöffnet werden kann, wenn nicht --> Fehlermeldung
     if (!datei) {
         cerr << "Fehler: " << dateiName << " konnte nicht geoeffnet werden." << endl;
-        exit(1); // abbruch der funktion
+        exit(1); // Abbruch der funktion
     }
 
     // jede Zeile einlesen und ausgaben im Terminal 
@@ -190,11 +190,11 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
 
     ifstream f(datei); //Datei zum Lesen wird geöffnet
     if (!f) {
-        cerr << "Fehler: " << datei << " konnte nicht geoeffnet werden." << endl; //wenn Öffnen fehlgeschlagen, dann Fehlermedlung
+        cerr << "Fehler: " << datei << " konnte nicht geoeffnet werden." << endl; //wenn Öffnen fehlgeschlagen, dann Fehlermeldung
         exit(1);
     }
 
-    string zeile; //Variable um aktuell gelesene zeile zwischenzuspeichern
+    string zeile; //Variable um aktuell gelesene Zeile zwischenzuspeichern
     
     while (getline(f, zeile)) { //Loop über alle Zeilen der Datei
         // Leerzeichen, Tabs und \r (Windows-Zeilenende) am Ende entfernen
@@ -203,7 +203,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
         }
         // Erste Zeile, die ausschließlich aus Ziffern besteht, ist die Anzahl
         if (!zeile.empty() && all_of(zeile.begin(), zeile.end(), ::isdigit)) {
-            int anzahl = stoi(zeile); //string to integer
+            int anzahl = stoi(zeile); //string to int
             if (Entwicklerversion) {
                 cout << "Zeitordner " << zeitordner << ": " << anzahl << " Tropfen" << endl;
             } //Kontrollausgabe, wenn Entwicklerversion= true
@@ -214,26 +214,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     cerr << "Fehler: keine Anzahl in " << datei << " gefunden." << endl; // wenn ganze Datei durchlaufen, ohne Anzahl zu finden Programmabbruch
     exit(1);
 }
- /*//Gleichungen 
-    //Gleichung 1
-    double Qd(double hd, double dd, double Tc, double Td){
-    return (hd*dd*dd*M_PI*(Tc-Td));
 }
-
-    //Gleichung 3
-    double Nud(double Red){
-    return (2+0.6*pow(Red,0.5)*pow(Pr,1.0/3.0));
-}
-
-    //Gleichung 2
-    double hd(double Nud, double dd, double lampdac){
-    return ((Nud*lampdac)/dd);
-}
-
-    //Gleichung 4
-    double lampdac(double A,double B, double C, double Tc){
-    return (((A*pow((Tc-273.15),2)+B*(Tc-273.15)+C))*0.001);
-}   */
 
     //Gleichung 5
     double qcconv(double VcGas, double *Q,int nTropfen){
@@ -328,6 +309,7 @@ int main() {
     erstelleZellenVector(vz, Pfad, zeiten[0], PFAD_V);
     
     //cout << "Tropfen ID"<< " | " << "Zell ID"<< " | " << "Nu"<< " | " << "Lamda"<< " | " << "h"<< " | " << "Q" << endl;
+    
     for(int i = 0; i < nTropfen; i++){
         Tropfen tr(i, ZellID[i]);
         tr.tropfenRechnungen(td[i], tre[i], tt[i], tz[ZellID[i]]);
@@ -356,21 +338,7 @@ int main() {
     if (Entwicklerversion){
         cout <<"Maximales Wasser-Luft-Verhältnis beträgt: "<<maxvratio<<"in Zelle"<<maxZellID<<endl;
     }    
-
-        
-    
-    /*double maxvratio = *max_element(vratio.begin(), vratio.end()); // funktio aus der bib algorithm
-    cout << maxvratio << endl;*/
-
-    schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
-
-    /*
-    for (const string& t : zeiten) {
-        int nTropfen = leseAnzahlTropfen(Pfad, t); // Pfad ist der Pfad aus der Config, t ist der aktuelle Zeitordner
-        vector<Tropfen> tropfen(nTropfen);   // Vektor in Länge der Anzahl Tropfen wird erstellt 
-        //  Werte einlesen und eintragen
-    }
-    */
+     schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
 
     return 0; 
 }
