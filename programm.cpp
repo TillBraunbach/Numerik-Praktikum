@@ -214,7 +214,6 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     cerr << "Fehler: keine Anzahl in " << datei << " gefunden." << endl; // wenn ganze Datei durchlaufen, ohne Anzahl zu finden Programmabbruch
     exit(1);
 }
-}
 
     //Gleichung 5
     double qcconv(double VcGas, double *Q,int nTropfen){
@@ -270,8 +269,7 @@ void schreibeFeld(const filesystem::path& ordner, const string& name,
     if (Entwicklerversion) cout << "Geschrieben: " << ordner / name << " (" << werte.size() << " Werte)\n";
 }
 
-void schreibeDatenTropfen(const string& basisPfad, const string& zeitordner,
-                          const vector<Tropfen>& tropfen)
+void schreibeDatenTropfen(const string& basisPfad, const string& zeitordner, const vector<Tropfen>& tropfen)
 {
     filesystem::path ordner = filesystem::path(basisPfad) / zeitordner / "lagrangian" / "reactingCloud1";
 
@@ -308,17 +306,15 @@ int main() {
     erstelleZellenVector(tz, Pfad, zeiten[0], PFAD_T);
     erstelleZellenVector(vz, Pfad, zeiten[0], PFAD_V);
     
-    //cout << "Tropfen ID"<< " | " << "Zell ID"<< " | " << "Nu"<< " | " << "Lamda"<< " | " << "h"<< " | " << "Q" << endl;
-    
     for(int i = 0; i < nTropfen; i++){
         Tropfen tr(i, ZellID[i]);
         tr.tropfenRechnungen(td[i], tre[i], tt[i], tz[ZellID[i]]);
-        //cout << tr.tropfenID<< " | " << tr.hostID<< " | " << tr.Nu<< " | " << tr.Zelle<< " | " << tr.h<< " | " <<  tr.Q << endl;
+        //tropfenID | hostID | Nu | Zelle | h | Q 
         tropfen.push_back(tr);
     }
 
     if (Entwicklerversion){
-    cout<<"Qvon Tropfen 0 [W]:" << tropfen[0].Q << endl;}
+    cout<<"Q von Tropfen 0 [W]:" << tropfen[0].Q << endl;}
 
     vector<double> vt(vz.size());          
     for (int i = 0; i < nTropfen; i++){
@@ -338,7 +334,7 @@ int main() {
     if (Entwicklerversion){
         cout <<"Maximales Wasser-Luft-Verhältnis beträgt: "<<maxvratio<<"in Zelle"<<maxZellID<<endl;
     }    
-     schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
+    schreibeDatenTropfen(Pfad, zeiten[0], tropfen);
 
     return 0; 
 }
