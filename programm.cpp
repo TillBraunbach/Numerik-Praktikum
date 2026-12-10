@@ -307,7 +307,7 @@ int main() {
 
     auto zeigerMax =max_element (vratio.begin(), vratio.end()); // Iterator auf das größte Element im Vektor
     double maxvratio= *zeigerMax; //liefert Wert von Zeile zuvor    
-    int maxZellID= distance (vratio.begin(),it) ;// Anzahl Elemente zwischen Beginn des Vektors und maximalen Wert
+    int maxZellID= distance (vratio.begin(),zeigerMax) ;// Anzahl Elemente zwischen Beginn des Vektors und maximalen Wert
     if (Entwicklerversion){
         cout <<"Maximales Wasser-Luft-Verhältnis beträgt: "<<maxvratio<<" in Zelle"<<maxZellID<<endl;
     }    
