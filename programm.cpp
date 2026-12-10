@@ -215,29 +215,6 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
     exit(1);
 }
 
-    //Gleichung 5
-    double qcconv(double VcGas, double *Q,int nTropfen){
-    double qcconv=0.0;
-    for(int i=0;i<nTropfen;i++){ // für die Summe von den Qds einer Zelle
-        qcconv+=(1.0/VcGas)*(-1.0)*(Q[i]);
-    }
-    return qcconv;
-}
-
-    //Gleichung 6
-    double VcGas(double Vc, double *d, int nTropfen){
-    double VcGas=Vc;
-    for (int i = 0; i<nTropfen;i++){ //für die Summe von dem Volumen der Tropfen einer Zelle
-        VcGas-=(M_PI/6.0)*pow(d[i],3);
-    }
-    return VcGas;
-}
-
-    //Gleichung 7
-    double qcsteam(double qcconv, double qT){
-    return (qT-qcconv);
-}
-
 // Hilfsfunktion: schreibt ein Feld mit dem Header der Vorlage (T-Datei)
 void schreibeFeld(const filesystem::path& ordner, const string& name,
                   const vector<double>& werte)
