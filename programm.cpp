@@ -293,7 +293,7 @@ int main() {
     if (Entwicklerversion){
     cout<<"Q von Tropfen 0 [W]:" << tropfen[0].Q << endl;}
 
-    vector<double> vt(vz.size());          
+    vector<double> vt(vz.size());          //Tropfenvolumen pro Zelle
     for (int i = 0; i < nTropfen; i++){
         vt[ZellID[i]] += M_PI * pow(td[i], 3) / 6.0;
     }
