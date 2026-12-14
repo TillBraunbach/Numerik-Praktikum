@@ -216,9 +216,7 @@ int leseAnzahlTropfen(const string& basisPfad, const string& zeitordner){ //Funk
 }
 
 // Hilfsfunktion: schreibt ein Feld mit dem Header der Vorlage (T-Datei)
-void schreibeFeld(const filesystem::path& ordner, const string& name,
-                  const vector<double>& werte)
-{
+void schreibeFeld(const filesystem::path& ordner, const string& name, const vector<double>& werte){
     ifstream in(ordner / "T");                 // Vorlage: Tropfen-T
     if (!in) { cerr << "Vorlage nicht lesbar: " << ordner / "T" << endl; exit(1); }
 
